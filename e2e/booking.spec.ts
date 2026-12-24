@@ -261,6 +261,16 @@ test('an admin adds a venue and court, blocks a slot, and sees who booked', asyn
     await expect(playerPage.getByText(player.email)).toHaveCount(0);
     await playerContext.close();
 
+    // The note about booked slots belongs only to a selection that contains some.
+    await page.goto(`/admin/venues/${id}/slots?date=${inDays(2)}`);
+    await slotAt(court(page, 'Turf A'), '7:00').getByRole('button').click();
+    await page.getByRole('button', { name: 'Block slots' }).click();
+    await expect(page.getByRole('dialog')).toContainText('7:00');
+    await expect(page.getByRole('dialog')).not.toContainText('booked slot');
+    await page.getByRole('dialog').getByRole('button', { name: 'Close' }).click();
+    await page.getByRole('button', { name: 'Block whole day' }).click();
+    await expect(page.getByRole('dialog')).toContainText('One booked slot stays as booked');
+
     await page.goto(`/admin/bookings?venueId=${id}`);
     await expect(page.getByRole('main')).toContainText(player.email);
     await expectNoSidewaysScroll(page);

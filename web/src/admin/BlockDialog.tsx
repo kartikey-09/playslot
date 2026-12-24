@@ -10,13 +10,15 @@ import { toRanges, type Range } from './slotRanges';
 type BlockDialogProps = {
   court: CourtSlots<AdminSlot>;
   slots: AdminSlot[];
+  /** Booked slots inside the selection, which stay as they are. */
+  skipped: number;
   onClose: () => void;
   onBlocked: (message: string) => void;
 };
 
 type Failure = { range: Range; reason: string };
 
-export function BlockDialog({ court, slots, onClose, onBlocked }: BlockDialogProps) {
+export function BlockDialog({ court, slots, skipped, onClose, onBlocked }: BlockDialogProps) {
   const queryClient = useQueryClient();
   // Fixed when the dialog opens, so a refresh behind it cannot change what the admin confirms.
   const [ranges] = useState(() => toRanges(slots));
@@ -76,7 +78,6 @@ export function BlockDialog({ court, slots, onClose, onBlocked }: BlockDialogPro
     );
   }
 
-  const skipped = court.slots.filter((slot) => slot.status === 'BOOKED').length;
   return (
     <Dialog title={`Block ${court.name}`} onClose={onClose} isBusy={block.isPending}>
       <p>Players cannot book these times:</p>

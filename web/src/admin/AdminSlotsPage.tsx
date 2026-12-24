@@ -56,10 +56,9 @@ function DaySlots({ venueId, date }: { venueId: string; date: string }) {
   });
 
   const selectedCourt = availability.data?.courts.find((court) => court.id === selection?.courtId);
+  const inSelection = selectedCourt?.slots.filter((slot) => selection?.starts.includes(slot.startAt)) ?? [];
   // Only slots that are still free: a player may have booked one of them since.
-  const selectedSlots =
-    selectedCourt?.slots.filter((slot) => slot.status === 'AVAILABLE' && selection?.starts.includes(slot.startAt)) ??
-    [];
+  const selectedSlots = inSelection.filter((slot) => slot.status === 'AVAILABLE');
 
   function toggle(courtId: string, startAt: string) {
     setMessage('');
@@ -191,6 +190,7 @@ function DaySlots({ venueId, date }: { venueId: string; date: string }) {
         <BlockDialog
           court={selectedCourt}
           slots={selectedSlots}
+          skipped={inSelection.filter((slot) => slot.status === 'BOOKED').length}
           onClose={() => setIsBlocking(false)}
           onBlocked={finish}
         />
