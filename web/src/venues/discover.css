@@ -1,0 +1,212 @@
+.discover-hero {
+  position: relative;
+  overflow: hidden;
+  /* The back line and the service line of a court, below the search. */
+  background:
+    linear-gradient(#fff, #fff) 0 calc(100% - 16px) / 100% 2px no-repeat,
+    linear-gradient(#fff, #fff) 0 calc(100% - 4px) / 100% 2px no-repeat,
+    var(--court);
+  color: #fff;
+  --focus: var(--ball);
+}
+.discover-court {
+  display: none;
+}
+.discover-hero-inner {
+  position: relative;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 16px var(--gutter) 38px;
+}
+.discover-hero h1 {
+  margin-bottom: 16px;
+  font-size: clamp(32px, 6.4vw, 60px);
+  font-stretch: 74%;
+  font-weight: 800;
+  line-height: 1;
+}
+.discover-hero .search-box .input {
+  min-height: 52px;
+  border-color: #fff;
+}
+@media (min-width: 720px) {
+  .discover-hero-inner {
+    padding-top: 44px;
+    padding-bottom: 64px;
+  }
+  .discover-hero h1 {
+    margin-bottom: 24px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .discover-hero {
+    background: var(--court);
+  }
+  .discover-court {
+    display: block;
+    position: absolute;
+    top: -44px;
+    right: calc(50% - 800px);
+    width: 780px;
+    height: 390px;
+  }
+  .discover-court .court-art {
+    --surround: transparent;
+    --surface-paint: rgb(255 255 255 / 0.06);
+    stroke-width: 3;
+  }
+  .discover-court .court-net {
+    stroke-width: 4;
+    stroke-dasharray: 4 3;
+  }
+}
+
+.discover {
+  padding-top: 16px;
+}
+.sport-filter {
+  display: flex;
+  gap: 6px;
+  margin: 0 calc(var(--gutter) * -1);
+  padding: 4px var(--gutter);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.sport-tile {
+  flex: 0 0 82px;
+  padding: 5px 5px 7px;
+  border: 2px solid transparent;
+  background: none;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  font-stretch: 86%;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sport-tile .court-art,
+.sport-tile-all {
+  height: 40px;
+  margin-bottom: 5px;
+  stroke-width: 0.8;
+}
+.sport-tile .court-net,
+.sport-tile .court-wall,
+.sport-tile .court-stumps {
+  stroke-width: 1.2;
+}
+.sport-tile-all {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    #22805f 0 20%,
+    #d6a263 20% 40%,
+    #2258ae 40% 60%,
+    #b9572f 60% 80%,
+    #4c8730 80%
+  );
+}
+.sport-tile:hover {
+  border-color: var(--line-strong);
+}
+.sport-tile[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--paper);
+}
+.discover-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 14px 0 18px;
+}
+.discover-count {
+  font-weight: 650;
+}
+.discover-city {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 620;
+}
+.discover-city .input {
+  min-height: 44px;
+  width: auto;
+  max-width: 190px;
+  font-weight: 450;
+}
+
+.venue-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: 30px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.venue-list.is-stale {
+  opacity: 0.6;
+}
+.venue-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 14px;
+  align-content: start;
+}
+.venue-card-art {
+  grid-column: 1 / -1;
+  height: 188px;
+  margin-bottom: 11px;
+}
+.venue-card-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.venue-card h3 {
+  font-size: 19px;
+}
+.venue-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.venue-card h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.venue-card:hover h3 a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.venue-card:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.venue-card h3 a:focus-visible {
+  outline: none;
+}
+.venue-card-sports .soft {
+  white-space: nowrap;
+}
+.venue-card-sports {
+  margin-top: 5px;
+  font-size: 15px;
+}
+.venue-card-price {
+  text-align: right;
+  font-size: 14px;
+}
+.venue-card-price .figure {
+  display: block;
+  font-size: 30px;
+}
+.venue-skeleton {
+  height: 270px;
+  background: linear-gradient(#d8e0dc 188px, transparent 188px);
+}

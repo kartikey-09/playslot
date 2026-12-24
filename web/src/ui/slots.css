@@ -1,0 +1,237 @@
+.date-strip {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  margin: 0 calc(var(--gutter) * -1);
+  padding: 4px var(--gutter) 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+/* A mouse cannot swipe, so wider screens show all 30 dates. */
+@media (min-width: 760px) {
+  .date-strip {
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+  }
+}
+.date-tile {
+  flex: 0 0 56px;
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+  padding: 7px 0 8px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  font-stretch: 88%;
+  font-weight: 560;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.date-tile .figure {
+  font-size: 25px;
+}
+a.date-tile:hover {
+  border-color: var(--ink);
+}
+.date-tile[aria-current] {
+  border-color: var(--court);
+  background: var(--court);
+  color: #fff;
+  box-shadow: inset 0 -5px var(--ball);
+}
+
+.other-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 6px;
+}
+.other-date label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.other-date .field-label {
+  margin: 0;
+}
+.other-date .input {
+  width: 158px;
+  min-height: 44px;
+}
+.other-date .date-tile {
+  flex-basis: 64px;
+}
+.other-date .field-error {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.court {
+  padding: 20px 0 24px;
+  border-top: 2px solid var(--ink);
+}
+.court-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.court-head .court-art {
+  flex: none;
+  width: 84px;
+  height: 46px;
+  stroke-width: 0.9;
+}
+.court-head p:not(.court-open, .label) {
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+@media (min-width: 900px) {
+  .court {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 28px;
+  }
+  .court-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 0;
+  }
+  .court-head .court-art {
+    width: 100%;
+    height: 96px;
+  }
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(102px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.slot {
+  display: grid;
+  align-content: space-between;
+  gap: 5px;
+  width: 100%;
+  height: 100%;
+  min-height: 66px;
+  padding: 9px 9px 8px;
+  border: 1.5px solid var(--line);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-soft);
+  text-align: left;
+}
+.slot-time {
+  font-size: 23px;
+  white-space: nowrap;
+}
+.slot-time small {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 650;
+}
+.slot-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 6px;
+  font-size: 13px;
+  font-stretch: 84%;
+  font-weight: 600;
+}
+button.slot {
+  cursor: pointer;
+}
+.slot-available {
+  border: 2px solid var(--court);
+  background: var(--paper);
+  color: var(--ink);
+}
+.slot-available .slot-state {
+  color: var(--court);
+}
+button.slot-available:hover {
+  background: var(--good-tint);
+}
+.slot-booked {
+  border-color: #b4c0bb;
+  background: #dbe2df;
+}
+.slot-booked .slot-time {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+.slot-blocked {
+  border-color: var(--line-strong);
+  background: repeating-linear-gradient(-45deg, #e4eae7 0 7px, #d3dbd7 7px 9px);
+}
+.slot-past {
+  border-style: dashed;
+  border-color: #a9b6b1;
+}
+
+.slot-group + .slot-group {
+  margin-top: 14px;
+}
+.slot-group h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.court-open {
+  font-size: 15px;
+  font-weight: 620;
+}
+
+.earlier {
+  margin-bottom: 10px;
+}
+.earlier summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.earlier summary::before {
+  content: '';
+  margin-right: 9px;
+  border: 5px solid transparent;
+  border-left: 7px solid currentColor;
+  border-right: 0;
+}
+.earlier[open] summary::before {
+  transform: rotate(90deg);
+}
+.earlier .slots {
+  margin-bottom: 8px;
+}
+.slots-loading {
+  height: 340px;
+  margin-top: 16px;
+  border-top: 2px solid var(--ink);
+  background: repeating-linear-gradient(#d8e0dc 0 66px, transparent 66px 74px) 0 24px / 100% 222px no-repeat;
+}
+.slots-stale {
+  margin-top: 14px;
+}
+.slot-note {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 560;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

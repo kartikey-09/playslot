@@ -1,0 +1,94 @@
+.court-art {
+  --surround: #14523f;
+  --surface-paint: #1f7a5c;
+  --zone-paint: #1f7a5c;
+  --line-paint: #ffffff;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--surround);
+  fill: none;
+  stroke: var(--line-paint);
+  stroke-width: 1.5;
+}
+.court-art * {
+  vector-effect: non-scaling-stroke;
+}
+.court-surface {
+  fill: var(--surface-paint);
+}
+.court-zone {
+  fill: var(--zone-paint);
+}
+.court-football .court-zone,
+.court-cricket .court-zone {
+  stroke: none;
+}
+.court-spot {
+  fill: var(--line-paint);
+  stroke: none;
+}
+.court-net {
+  stroke-width: 2.5;
+  stroke-dasharray: 2 1.5;
+}
+.court-wall {
+  stroke-width: 3;
+  stroke: #bcd3f2;
+}
+.court-stumps {
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.court-badminton {
+  --surround: #14523f;
+  --surface-paint: #22805f;
+}
+.court-football {
+  --surround: #3f7527;
+  --surface-paint: #4c8730;
+  --zone-paint: #569437;
+}
+.court-cricket {
+  --surround: #5b8a3c;
+  --surface-paint: #c39a63;
+  --zone-paint: #649544;
+}
+.court-tennis {
+  --surround: #8d3f26;
+  --surface-paint: #b9572f;
+}
+.court-pickleball {
+  --surround: #23566e;
+  --surface-paint: #2f7593;
+  --zone-paint: #d08a35;
+}
+.court-padel {
+  --surround: #15305f;
+  --surface-paint: #2258ae;
+}
+.court-basketball {
+  --surround: #6d2a2a;
+  --surface-paint: #d6a263;
+  --zone-paint: #a5452f;
+  --line-paint: #fffaf0;
+}
+.court-table_tennis {
+  --surround: #96363a;
+  --surface-paint: #17466f;
+}
+
+.site-plan {
+  display: flex;
+  gap: 2px;
+  height: 100%;
+  background: #fff;
+}
+.site-plan .court-art {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.court-cricket .court-surface {
+  stroke: none;
+}

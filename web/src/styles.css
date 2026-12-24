@@ -1,0 +1,341 @@
+:root {
+  --ground: #edf1ef;
+  --paper: #ffffff;
+  --ink: #10211b;
+  --ink-soft: #4a5c55;
+  --line: #c6d0cc;
+  --line-strong: #71827b;
+  --court: #0e5a41;
+  --court-deep: #0a4331;
+  --ball: #e3f04c;
+  --danger: #a8231c;
+  --danger-tint: #fbe9e7;
+  --warning-tint: #fff1cc;
+  --good-tint: #dcefe4;
+  --focus: #1b4fd1;
+  --page: 1120px;
+  --gutter: 16px;
+
+  color: var(--ink);
+  background: var(--ground);
+  font-family: 'Archivo Variable', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-text-size-adjust: 100%;
+}
+@media (min-width: 720px) {
+  :root {
+    --gutter: 28px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+main:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.15;
+  font-weight: 720;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h1 {
+  margin-bottom: 20px;
+  font-size: clamp(28px, 5vw, 38px);
+  font-stretch: 88%;
+}
+h2 {
+  font-size: 21px;
+}
+h3 {
+  font-size: 17px;
+}
+p {
+  margin: 0;
+}
+a {
+  color: var(--court);
+  text-underline-offset: 3px;
+}
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+/* Times and prices: narrow, heavy, equal-width digits, like a scoreboard. */
+.figure {
+  font-stretch: 72%;
+  font-weight: 760;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  line-height: 1.05;
+}
+
+.page {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 24px var(--gutter) 64px;
+}
+.soft {
+  color: var(--ink-soft);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 2;
+  padding: 12px 16px;
+  background: var(--paper);
+}
+.skip-link:focus {
+  top: 8px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 2px solid var(--court);
+  border-radius: 3px;
+  background: var(--court);
+  color: #fff;
+  font-weight: 650;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover {
+  background: var(--court-deep);
+  border-color: var(--court-deep);
+}
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.button-plain {
+  background: var(--paper);
+  color: var(--court);
+}
+.button-plain:hover {
+  background: var(--good-tint);
+  color: var(--court-deep);
+}
+.button-danger {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+.button-danger:hover {
+  background: #84170f;
+  border-color: #84170f;
+}
+.button-small {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 15px;
+}
+.text-button {
+  display: inline-block;
+  padding: 10px 0;
+  line-height: 24px;
+  border: 0;
+  background: none;
+  color: var(--court);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.text-button-danger {
+  color: var(--danger);
+}
+
+.form {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* An empty live region stays in the page for screen readers but takes no room. */
+.form > * + :not(:empty) {
+  margin-top: 18px;
+}
+.field label,
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 620;
+  font-size: 15px;
+}
+.field input,
+.field textarea,
+.input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.field [aria-invalid='true'],
+.input[aria-invalid='true'] {
+  border-color: var(--danger);
+  box-shadow: inset 0 0 0 1px var(--danger);
+}
+.field-hint {
+  margin-top: 5px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+.field-error {
+  margin-top: 5px;
+  color: var(--danger);
+  font-size: 15px;
+  font-weight: 560;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 560;
+}
+.check input {
+  margin: 0;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--court);
+}
+
+.notice {
+  padding: 12px 14px;
+  border-left: 4px solid;
+}
+.notice ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+.notice-error {
+  background: var(--danger-tint);
+  border-color: var(--danger);
+}
+.notice-warning {
+  background: var(--warning-tint);
+  border-color: #a66a00;
+}
+.notice-good {
+  background: var(--good-tint);
+  border-color: var(--court);
+}
+
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 56px var(--gutter);
+  text-align: center;
+}
+.state h1,
+.state h2 {
+  margin: 0;
+}
+.state p {
+  max-width: 44ch;
+  color: var(--ink-soft);
+}
+.loading-court {
+  width: 56px;
+  height: 30px;
+  border: 2px solid var(--court);
+  background: linear-gradient(var(--court), var(--court)) center / 2px 100% no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .loading-court {
+    animation: serve 900ms ease-in-out infinite alternate;
+  }
+  @keyframes serve {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: 100% 0;
+    }
+  }
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+/* Links that switch between views of one screen. */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--ink);
+  overflow-x: auto;
+}
+.tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.tabs a:focus-visible {
+  outline-offset: -3px;
+}
+.tabs a:hover {
+  background: var(--good-tint);
+}
+.tabs a[aria-current] {
+  background: var(--ink);
+  color: #fff;
+}
+.search-box {
+  display: block;
+  max-width: 560px;
+}
+::placeholder {
+  color: var(--ink-soft);
+  opacity: 1;
+}

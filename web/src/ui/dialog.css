@@ -1,0 +1,87 @@
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+.dialog {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: none;
+  max-height: 92dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 4px solid var(--court);
+  background: var(--paper);
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.dialog::backdrop {
+  background: rgb(10 35 27 / 0.55);
+}
+.dialog-body {
+  padding: 12px var(--gutter) max(24px, env(safe-area-inset-bottom));
+}
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.dialog-head h2 {
+  margin: 0;
+}
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+.dialog-actions .button {
+  flex: 1 1 150px;
+}
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -14px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.icon-button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.icon-button svg {
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+@media (min-width: 720px) {
+  .dialog {
+    inset: 0 0 0 auto;
+    width: 440px;
+    height: 100dvh;
+    max-height: none;
+    border-top: 0;
+    border-left: 4px solid var(--court);
+  }
+  .dialog-body {
+    padding: 20px 28px 28px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] {
+    animation: sheet-up 180ms ease-out;
+  }
+  @keyframes sheet-up {
+    from {
+      transform: translateY(32px);
+      opacity: 0;
+    }
+  }
+}

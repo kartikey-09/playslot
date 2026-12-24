@@ -1,0 +1,63 @@
+.venue-picture {
+  height: 124px;
+  border-top: 2px solid #fff;
+  background: var(--court);
+}
+.venue-picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (min-width: 720px) {
+  .venue-picture {
+    height: 190px;
+  }
+}
+.venue h1 {
+  margin-bottom: 8px;
+}
+.venue-address {
+  color: var(--ink-soft);
+}
+.venue-about {
+  max-width: 68ch;
+  margin-top: 10px;
+}
+.venue .date-strip {
+  margin-top: 22px;
+}
+.sport-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+.sport-tabs button {
+  min-height: 44px;
+  padding: 0 9px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sport-tabs button:hover {
+  background: var(--paper);
+}
+.sport-tabs button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+.venue-day {
+  margin: 24px 0 14px;
+}
+.venue-day small {
+  display: inline-block;
+  color: var(--ink-soft, inherit);
+  font-size: 15px;
+  font-weight: 400;
+}

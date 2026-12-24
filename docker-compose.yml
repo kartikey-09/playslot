@@ -1,0 +1,37 @@
+name: playslot
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: playslot
+      POSTGRES_USER: playslot
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?copy .env.example to .env first}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "playslot", "-d", "playslot", "-h", "127.0.0.1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  app:
+    build: .
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://playslot:${DB_PASSWORD}@db:5432/playslot
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?copy .env.example to .env first}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?copy .env.example to .env first}
+      SEED_DEMO: ${SEED_DEMO:-false}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    restart: unless-stopped
+
+volumes:
+  db-data:
