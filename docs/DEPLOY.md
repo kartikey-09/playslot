@@ -5,7 +5,8 @@
 https://playslot-6xy7.onrender.com
 
 `render.yaml` describes the app and its database for [Render](https://render.com). To publish a new version, choose
-**Manual sync** on the Blueprint page, or **Manual Deploy** on the service page.
+**Manual Deploy**, then **Deploy latest commit** on the service page. After a change to `render.yaml`, also choose
+**Manual sync** on the Blueprint page.
 
 Render can also publish by itself after a push to `main`, but only when the GitHub checks pass. For that, connect the
 GitHub account in Render and give it access to this repository.
