@@ -4,14 +4,25 @@
 
 https://playslot-6xy7.onrender.com
 
-`render.yaml` describes the app and its database for [Render](https://render.com). To publish a new version, choose
-**Manual Deploy**, then **Deploy latest commit** on the service page. After a change to `render.yaml`, also choose
-**Manual sync** on the Blueprint page.
+`render.yaml` describes the app and its database for [Render](https://render.com). New versions go live by themselves:
 
-Render can also publish by itself after a push to `main`, but only when the GitHub checks pass. For that, connect the
-GitHub account in Render and give it access to this repository.
+1. A push to `main` starts GitHub Actions, which runs all tests.
+2. When they pass, Render builds the same commit and switches to it. When one fails, the live site stays as it is.
 
-1. Open https://dashboard.render.com/blueprint/new?repo=https://github.com/kartikey-09/playslot and sign in with GitHub.
+By hand: **Manual Deploy**, then **Deploy latest commit** on the service page.
+
+### Set the admin password
+
+Render made a random one at the start. To choose your own:
+
+1. Open the `playslot` service, then **Environment**, then **Edit**.
+2. Click the eye beside `ADMIN_PASSWORD`, and type a new one with 12 to 128 characters.
+3. Choose **Save and deploy**. The new password works about a minute later, and everyone signed in as admin is signed out.
+
+### Set it up again in another account
+
+1. Connect GitHub to Render with access to this repository, then open
+   https://dashboard.render.com/blueprint/new?repo=https://github.com/kartikey-09/playslot
 2. Choose **Apply** (or **Deploy Blueprint**). The first build takes several minutes.
 3. The address is shown on the `playslot` service page. The admin password is under **Environment**, `ADMIN_PASSWORD`.
 
