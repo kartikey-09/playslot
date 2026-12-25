@@ -97,7 +97,8 @@ cd web && npm ci && npm run dev
 `npm run lint` checks the code in `api` and `web`.
 
 Set `BASE_URL` for the browser tests if the app is not on port 3000. They create venues named "Test Arena" or
-"New Arena" and hide them again afterwards.
+"New Arena" and hide them again afterwards. Wait a minute before you run them again: the app allows 300
+requests a minute from one address, and one run uses about 180.
 
 ## Deploy
 
