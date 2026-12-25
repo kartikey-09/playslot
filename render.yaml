@@ -1,4 +1,4 @@
-# Render Blueprint: the live demo. Render builds the Dockerfile and deploys main after the GitHub checks pass.
+# Render Blueprint: the live demo. See docs/DEPLOY.md.
 services:
   - type: web
     name: playslot
