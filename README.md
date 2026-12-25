@@ -8,23 +8,23 @@ The accounts below work there. The passwords are in the mail.
 
 ## Demo videos
 
-**[Watch the full demo](docs/videos/00-full-demo.mp4)** (7:13), or one feature at a time. Subtitles explain each step; there is no
+**[Watch the full demo](https://cdn.jsdelivr.net/gh/kartikey-09/playslot@main/docs/videos/00-full-demo.mp4)** (7:13), or one feature at a time. Subtitles explain each step; there is no
 sound. All files are in [`docs/videos`](docs/videos).
 
 | Feature | What it shows | Length |
 |---|---|---|
-| [1. Venue discovery](docs/videos/01-venue-discovery.mp4) | The venue list, search, and the sport and city filters | 0:27 |
-| [2. Venue details](docs/videos/02-details.mp4) | Choosing a date and seeing its slots and prices | 0:33 |
-| [3. Booking](docs/videos/03-booking.mp4) | Booking as a guest. A wrong phone number is refused first | 0:36 |
-| [4. Booking availability](docs/videos/04-availability.mp4) | A booked slot is closed to others, also when two people book it at the same time | 0:38 |
-| [5. My bookings](docs/videos/05-my-bookings.mp4) | Seeing and cancelling a booking, which frees the slot | 0:39 |
-| [6a. Admin: access](docs/videos/06a-admin-access.mp4) | A player is kept out, the admin gets in | 0:43 |
-| [6b. Admin: venues](docs/videos/06b-admin-venue.mp4) | Adding a venue with a court, hours and price, then editing it | 0:46 |
-| [6c. Admin: slots](docs/videos/06c-admin-slots.mp4) | Blocking and unblocking slots | 0:44 |
-| [6d. Admin: special hours](docs/videos/06d-admin-special-hours.mp4) | Other hours and prices for one date | 0:41 |
-| [6e. Admin: bookings](docs/videos/06e-admin-bookings.mp4) | Searching and filtering all bookings | 0:22 |
-| [7. Phone and tablet](docs/videos/07-usability.mp4) | The same app on both, with a booking made on the phone | 0:37 |
-| [8. Guest to account](docs/videos/08-guest-to-account.mp4) | Making an account without losing the booking | 0:22 |
+| [1. Venue discovery](https://cdn.jsdelivr.net/gh/kartikey-09/playslot@main/docs/videos/01-venue-discovery.mp4) | The venue list, search, and the sport and city filters | 0:27 |
+| [2. Venue details](https://cdn.jsdelivr.net/gh/kartikey-09/playslot@main/docs/videos/02-details.mp4) | Choosing a date and seeing its slots and prices | 0:33 |
+| [3. Booking](https://cdn.jsdelivr.net/gh/kartikey-09/playslot@main/docs/videos/03-booking.mp4) | Booking as a guest. A wrong phone number is refused first | 0:36 |
+| [4. Booking availability](https://cdn.jsdelivr.net/gh/kartikey-09/playslot@main/docs/videos/04-availability.mp4) | A booked slot is closed to others, also when two people book it at the same time | 0:38 |
+| [5. My bookings](https://cdn.jsdelivr.net/gh/kartikey-09/playslot@main/docs/videos/05-my-bookings.mp4) | Seeing and cancelling a booking, which frees the slot | 0:39 |
+| [6a. Admin: access](https://cdn.jsdelivr.net/gh/kartikey-09/playslot@main/docs/videos/06a-admin-access.mp4) | A player is kept out, the admin gets in | 0:43 |
+| [6b. Admin: venues](https://cdn.jsdelivr.net/gh/kartikey-09/playslot@main/docs/videos/06b-admin-venue.mp4) | Adding a venue with a court, hours and price, then editing it | 0:46 |
+| [6c. Admin: slots](https://cdn.jsdelivr.net/gh/kartikey-09/playslot@main/docs/videos/06c-admin-slots.mp4) | Blocking and unblocking slots | 0:44 |
+| [6d. Admin: special hours](https://cdn.jsdelivr.net/gh/kartikey-09/playslot@main/docs/videos/06d-admin-special-hours.mp4) | Other hours and prices for one date | 0:41 |
+| [6e. Admin: bookings](https://cdn.jsdelivr.net/gh/kartikey-09/playslot@main/docs/videos/06e-admin-bookings.mp4) | Searching and filtering all bookings | 0:22 |
+| [7. Phone and tablet](https://cdn.jsdelivr.net/gh/kartikey-09/playslot@main/docs/videos/07-usability.mp4) | The same app on both, with a booking made on the phone | 0:37 |
+| [8. Guest to account](https://cdn.jsdelivr.net/gh/kartikey-09/playslot@main/docs/videos/08-guest-to-account.mp4) | Making an account without losing the booking | 0:22 |
 
 ## Tech stack
 
