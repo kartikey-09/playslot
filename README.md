@@ -4,7 +4,7 @@ A sports venue booking app. Players find a venue, see the free slots for a date,
 Booking needs no account. Admins manage venues, courts, hours, prices and blocked slots, and see every booking.
 
 **Live demo: https://playslot-6xy7.onrender.com**. It sleeps when nobody uses it, so the first visit can take a minute.
-The player account below works there. The admin password is different and is given on request.
+The accounts below work there. The passwords are in the mail.
 
 | Area | Used |
 |---|---|
@@ -25,8 +25,8 @@ Open http://localhost:3000. The database, demo venues and accounts are created b
 
 | Demo account | Email | Password |
 |---|---|---|
-| Admin | `admin@playslot.test` | `play-slot-admin` |
-| Player | `player@playslot.test` | `play-slot-demo` |
+| Admin | `admin@playslot.test` | Check the password in the mail |
+| Player | `player@playslot.test` | Check the password in the mail |
 
 `docker compose down` stops the app and keeps the data. `docker compose down -v` also deletes the data.
 If port 3000 is in use, copy `.env.example` to `.env` and change `APP_PORT`.
