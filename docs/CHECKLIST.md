@@ -57,7 +57,8 @@ has to be installed or configured.
 [`render.yaml`](../render.yaml) sets up the app and database on Render. A push to `main` goes live only after all tests
 pass. Steps: [deploy](DEPLOY.md).
 
-Live address: not switched on yet.
+Live address: **https://playslot-6xy7.onrender.com**. It runs on a free plan and sleeps when nobody uses it, so the first
+visit can take a minute. The demo player account works there. The admin password is different and is given on request.
 
 ### 4. Thoughtful UI/UX and polished responsive behaviour
 

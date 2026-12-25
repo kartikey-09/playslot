@@ -2,6 +2,8 @@
 
 ## Live demo on Render
 
+https://playslot-6xy7.onrender.com
+
 `render.yaml` describes the app and its database for [Render](https://render.com). After a push to `main`, GitHub Actions
 runs all tests, and Render deploys only if they pass.
 
@@ -23,6 +25,6 @@ that had demo data: its demo player and demo admin would stay active.
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Admin account. At least 12 characters. To change the password, change the setting and start the app again with it |
 | `SEED_DEMO` | `false`. The demo player's password is public |
 | `COOKIE_SECURE` | `true` (the default), and serve the app over https |
-| `TRUST_PROXY` | Number of proxies in front of the app, usually `1` |
+| `TRUST_PROXY` | Number of proxies in front of the app. `1` behind a single proxy, `3` on Render |
 
 The health check is `GET /api/health`. Migrations run at start and are safe when several copies start together.

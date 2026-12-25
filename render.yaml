@@ -20,8 +20,9 @@ services:
         generateValue: true
       - key: SEED_DEMO
         value: "true"
+      # Measured on Render: with 3 the app sees the address of the visitor, and a made-up header cannot change it.
       - key: TRUST_PROXY
-        value: "1"
+        value: "3"
 
 databases:
   - name: playslot-db

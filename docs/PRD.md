@@ -33,7 +33,7 @@ Bonus items:
 |---|---|
 | Automated tests | `api/test`, `web/src`, `e2e/` |
 | Docker Compose | `docker-compose.yml`, one app image plus PostgreSQL |
-| Deployed version | One image, one port, a health check. Needs a hosting account, see README |
+| Deployed version | https://playslot-6xy7.onrender.com, set up by `render.yaml` |
 | UI/UX and responsive polish | Section 6 |
 | Clear structure | `api/`, `web/`, `e2e/`, `docs/` |
 | Concise README | `README.md` |
