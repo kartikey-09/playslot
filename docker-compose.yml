@@ -1,3 +1,5 @@
+# For trying the app on your own machine. The default passwords are public: see docs/DEPLOY.md for a real deployment.
+# To change a value, copy .env.example to .env.
 name: playslot
 
 services:
@@ -6,7 +8,7 @@ services:
     environment:
       POSTGRES_DB: playslot
       POSTGRES_USER: playslot
-      POSTGRES_PASSWORD: ${DB_PASSWORD:?copy .env.example to .env first}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-localonlypassword}
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:
@@ -23,11 +25,11 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgres://playslot:${DB_PASSWORD}@db:5432/playslot
-      ADMIN_EMAIL: ${ADMIN_EMAIL:?copy .env.example to .env first}
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?copy .env.example to .env first}
-      SEED_DEMO: ${SEED_DEMO:-false}
-      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      DATABASE_URL: postgres://playslot:${DB_PASSWORD:-localonlypassword}@db:5432/playslot
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@playslot.test}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-play-slot-admin}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
       TRUST_PROXY: ${TRUST_PROXY:-0}
     ports:
       - "${APP_PORT:-3000}:3000"

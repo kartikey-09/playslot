@@ -114,7 +114,7 @@ Every screen has a loading, an empty and an error state. Keyboard use, visible f
 | Correctness | 25 parallel requests for one slot give exactly 1 booking and 24 `SLOT_TAKEN` |
 | Security | Parameterised SQL only, input validated at the API, security headers, no secret in the repository, app does not start in production with a missing or weak admin password |
 | Operations | Health endpoint checks the database, JSON logs with a request id, graceful shutdown, migrations run at start and are safe with several instances |
-| Setup | From a clean copy to a running app with one command after creating `.env` |
+| Setup | From a clean copy to a running app with one command, and one command for all tests. Only Docker is needed |
 
 ## 8. Out of scope
 

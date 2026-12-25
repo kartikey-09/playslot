@@ -1,0 +1,41 @@
+# Runs every test in Docker, apart from the app you may have running. Use ./test.sh.
+name: playslot-tests
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: tests
+    tmpfs: /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "127.0.0.1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  app:
+    build: .
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://postgres:tests@db:5432/postgres
+      ADMIN_EMAIL: admin@playslot.test
+      ADMIN_PASSWORD: play-slot-admin
+      SEED_DEMO: "true"
+      COOKIE_SECURE: "false"
+
+  tests:
+    build:
+      context: .
+      dockerfile: Dockerfile.test
+    # The browser tests then reach the app as localhost, like a person on this machine.
+    network_mode: service:app
+    depends_on:
+      app:
+        condition: service_healthy
+    environment:
+      TEST_DATABASE_URL: postgres://postgres:tests@db:5432/playslot_test
+      BASE_URL: http://localhost:3000
+      BROWSER_CHANNEL: ""

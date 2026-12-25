@@ -9,7 +9,8 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL: process.env.BASE_URL ?? 'http://localhost:3000',
-    channel: 'chrome',
+    // Installed Chrome, or with an empty value the browser that comes with Playwright.
+    channel: process.env.BROWSER_CHANNEL ?? 'chrome',
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
     // A browser far from India proves that dates do not depend on the device.
@@ -17,6 +18,6 @@ export default defineConfig({
   },
   projects: [
     { name: 'desktop', use: { viewport: { width: 1280, height: 800 } } },
-    { name: 'phone', use: { ...devices['Pixel 7'], channel: 'chrome', viewport: { width: 360, height: 740 } } },
+    { name: 'phone', use: { ...devices['Pixel 7'], viewport: { width: 360, height: 740 } } },
   ],
 });

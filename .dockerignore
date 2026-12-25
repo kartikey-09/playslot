@@ -3,5 +3,5 @@
 **/.env
 .env
 .git
-e2e
 docs
+e2e/test-results
