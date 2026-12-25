@@ -339,3 +339,38 @@ button {
   color: var(--ink-soft);
   opacity: 1;
 }
+
+/* A followed link whose page takes longer than a moment: a line grows along the top of the window. */
+.page-wait {
+  position: fixed;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--ball);
+  border-bottom: 1.5px solid var(--court);
+  opacity: 0;
+  transform-origin: left;
+  animation: page-wait-show 1ms 300ms forwards;
+}
+@keyframes page-wait-show {
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .page-wait {
+    animation:
+      page-wait-show 1ms 300ms forwards,
+      page-wait-grow 6s 300ms cubic-bezier(0.1, 0.7, 0.3, 1) both;
+  }
+  @keyframes page-wait-grow {
+    from {
+      transform: scaleX(0.05);
+    }
+    to {
+      transform: scaleX(0.95);
+    }
+  }
+}

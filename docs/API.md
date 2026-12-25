@@ -30,7 +30,7 @@ After `PRICE_CHANGED`, read the availability again to get the new price. Booking
 
 ## Types
 
-```ts
+```text
 type Sport = 'BADMINTON'|'FOOTBALL'|'CRICKET'|'TENNIS'|'PICKLEBALL'|'PADEL'|'BASKETBALL'|'TABLE_TENNIS';
 type User = { id: string; name: string; email: string; phone: string; role: 'GUEST'|'USER'|'ADMIN' };
 type VenueCard = { id: string; name: string; area: string; city: string; imageUrl: string|null;

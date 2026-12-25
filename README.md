@@ -4,7 +4,19 @@ A sports venue booking app. Players find a venue, see the free slots for a date,
 Booking needs no account: a guest gives a name, phone and email, and can make an account later without losing bookings.
 Admins manage venues, courts, weekly and special hours, prices and blocked slots, and see every booking.
 
-**Stack:** React (Vite), NestJS, PostgreSQL. One Docker image serves both the web app and the API.
+## Tech stack
+
+| Area | Used |
+|---|---|
+| Frontend | **Next.js** 16 with **React** 19 |
+| Backend | **Node.js** 24 with **Express** 5 |
+| Database | **PostgreSQL** 17 |
+| Styling | Custom CSS |
+| Language | JavaScript |
+| Tests and tools | Node test runner, Vitest, Playwright, ESLint, Docker, GitHub Actions |
+
+One Docker image and one port serve everything. Express answers `/api` and hands every other path to Next.js.
+[How the parts fit together](docs/ARCHITECTURE.md).
 
 ## Run it
 
@@ -36,18 +48,19 @@ EXCLUDE USING gist (court_id WITH =, tstzrange(start_at, end_at) WITH &&) WHERE 
 When several players book one slot at the same moment, one succeeds and the others are told that the slot was just taken.
 A test sends 25 bookings for one slot at once and expects exactly one to succeed.
 
-Free slots are not stored. They are worked out from each court's weekly hours, or its special hours for that date, so changing the hours never leaves old
-slots behind.
+Free slots are not stored. They are worked out from each court's weekly hours, or its special hours for that
+date, so changing the hours never leaves old slots behind.
 
 ## Project layout
 
 | Folder | What is inside |
 |---|---|
-| `api/src` | One folder per feature: `auth`, `venues`, `bookings`, `admin`. The slot rules are in `venues/slots.ts` |
+| `api/src` | One folder per feature: `auth`, `venues`, `bookings`, `admin`. The slot rules are in `venues/slots.js` |
 | `api/migrations` | Database schema, applied when the app starts |
+| `web/app` | The Next.js routes. Each file is short and uses the parts in `web/src` |
 | `web/src` | One folder per feature, with shared parts in `ui` and `lib` |
 | `e2e` | Browser tests at desktop and phone size |
-| `docs` | [Requirements and decisions](docs/PRD.md), [API contract](docs/API.md) |
+| `docs` | [Requirements and decisions](docs/PRD.md), [API contract](docs/API.md), [architecture](docs/ARCHITECTURE.md) |
 
 ## Develop
 
@@ -80,6 +93,8 @@ cd web && npm ci && npm run dev
 | API, on a real PostgreSQL | `cd api && npm test` |
 | Web logic | `cd web && npm test` |
 | Browser tests against the running Docker app (needs Chrome) | `cd e2e && npm ci && npm test` |
+
+`npm run lint` checks the code in `api` and `web`.
 
 Set `BASE_URL` for the browser tests if the app is not on port 3000. They create venues named "Test Arena" or
 "New Arena" and hide them again afterwards.

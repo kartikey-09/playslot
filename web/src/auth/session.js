@@ -1,0 +1,21 @@
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { api } from '../api/client';
+
+export function useMe() {
+  return useQuery({ queryKey: ['me'], queryFn: ({ signal }) => api.me(signal), staleTime: 5 * 60_000 });
+}
+
+/** A guest has a session, but no account: the app treats them as not signed in. */
+export function hasAccount(user) {
+  return Boolean(user && user.role !== 'GUEST');
+}
+
+/** For the answer of sign in, register and guest. */
+export function useStartSession() {
+  const queryClient = useQueryClient();
+  return async (me) => {
+    // An answer to an earlier "who am I" that is still on its way would put the old user back.
+    await queryClient.cancelQueries({ queryKey: ['me'] });
+    queryClient.setQueryData(['me'], me);
+  };
+}

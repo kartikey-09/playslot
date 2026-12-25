@@ -3,35 +3,25 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=24"
-  },
+  "engines": { "node": ">=24" },
   "scripts": {
-    "dev": "npm run build && (tsc --watch --preserveWatchOutput & node --watch dist/main.js)",
-    "build": "rm -rf dist && tsc",
-    "start": "node dist/main.js",
-    "typecheck": "npm run build && tsc -p test",
-    "test": "npm run build && node --test 'test/*.test.ts'"
+    "dev": "node --watch src/main.js",
+    "start": "node src/main.js",
+    "test": "node --test 'test/*.test.js'",
+    "lint": "eslint ."
   },
   "dependencies": {
-    "@nestjs/common": "^12.7.6",
-    "@nestjs/core": "^12.7.6",
-    "@nestjs/platform-express": "^12.7.6",
-    "@nestjs/throttler": "^6.8.0",
-    "class-transformer": "^0.5.1",
-    "class-validator": "^0.15.1",
     "cookie-parser": "^1.4.7",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
     "helmet": "^9.0.0",
     "pg": "^8.23.1",
-    "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.2"
+    "validator": "^13.15.35",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/cookie-parser": "^1.4.10",
-    "@types/express": "^5.0.6",
-    "@types/node": "^24.19.5",
-    "@types/pg": "^8.23.1",
-    "typescript": "^7.1.2"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
   }
 }

@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Source | Hudle Full-Stack Engineer two-day assignment |
-| Status | v1.1, 2026-12-23. This is the build scope. |
-| Related | [API contract](API.md), [database schema](../api/migrations/001_init.sql) |
+| Status | v1.2, 2026-12-25. This is the build scope. |
+| Related | [Architecture](ARCHITECTURE.md), [API contract](API.md), [database schema](../api/migrations/001_init.sql) |
 
 ## 1. Goal
 
@@ -31,7 +31,7 @@ Bonus items:
 
 | Bonus | Where |
 |---|---|
-| Automated tests | `api/test`, `e2e/` |
+| Automated tests | `api/test`, `web/src`, `e2e/` |
 | Docker Compose | `docker-compose.yml`, one app image plus PostgreSQL |
 | Deployed version | One image, one port, a health check. Needs a hosting account, see README |
 | UI/UX and responsive polish | Section 6 |
@@ -77,7 +77,9 @@ An earlier PRD describes a full marketplace. This table records what the assignm
 
 | Topic | Earlier PRD | This build | Why |
 |---|---|---|---|
-| Backend | Java, Spring Boot | Node.js, NestJS | Assignment allows only Node or Laravel |
+| Backend | Java, Spring Boot | Node.js, Express | Assignment allows only Node or Laravel |
+| Frontend | Chosen later | Next.js with React | Assignment allows React or Next.js. Home and venue pages arrive ready from the server, which helps slow phones and search engines |
+| Language | Java | JavaScript | One language in the browser and on the server |
 | Database | MySQL, one row per 30-minute unit | PostgreSQL, one row per booking | PostgreSQL can forbid overlapping time ranges directly, which removes the unit rows |
 | User interface | Later phase | Built, responsive | Required |
 | Admin | No UI | Built | Required |
