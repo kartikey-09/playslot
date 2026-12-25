@@ -102,6 +102,20 @@ requests a minute from one address, and one run uses about 180.
 
 ## Deploy
 
+### Live demo on Render
+
+`render.yaml` describes the app and its database for [Render](https://render.com). After a push to `main`, GitHub Actions
+runs all tests, and Render deploys only if they pass.
+
+1. Open https://dashboard.render.com/blueprint/new?repo=https://github.com/kartikey-09/playslot and sign in with GitHub.
+2. Choose **Apply** (or **Deploy Blueprint**). The first build takes several minutes.
+3. The address is shown on the `playslot` service page. The admin password is under **Environment**, `ADMIN_PASSWORD`.
+
+On the free plan the app sleeps after 15 minutes without visitors, and the next visit takes about a minute. The free
+database ends after 30 days.
+
+### Any other host
+
 Any host that runs a container works. Give it an empty PostgreSQL database and these settings. Do not reuse a database
 that had demo data: its demo player and demo admin would stay active.
 
